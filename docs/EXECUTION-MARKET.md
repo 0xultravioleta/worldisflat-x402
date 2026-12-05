@@ -8,8 +8,8 @@ on top. With `EM_HIRE` off (the default), everything works exactly as before: th
 The switch exists because hiring through Execution Market needs all of it at once on Robinhood Chain: EM taking the
 task and publishing its x402r escrow there, and `uvd-x402-sdk` able to build that escrow. EM's production
 payment-config lists the Robinhood Chain escrow with USDG (recorded on 2026-11-06 in
-`test/fixtures/em-payment-config.json`), and the SDK has Robinhood Chain (4663) rows from 2.114.0, the version pinned
-here (2.106.0 had none, so every hire was refused). Robinhood Chain testnet (46630) has no escrow: EM's operator has no
+`test/fixtures/em-payment-config.json`), and the SDK has Robinhood Chain (4663) rows from 2.114.0 on, which includes
+the version `package.json` pins (2.106.0 had none, so every hire was refused). Robinhood Chain testnet (46630) has no escrow: EM's operator has no
 code there and the SDK has no row for it. Whenever a check fails, a server with the knob on answers `503` to a hire
 **before** the 402 (see below), so nobody pays for a task that cannot run. The live demo has run with the knob on since
 7 Nov 2026; its first hire on mainnet, with every transaction, is in the README

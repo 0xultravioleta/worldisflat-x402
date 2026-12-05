@@ -95,7 +95,7 @@ the $WIF cashback); then:
 `hire.via: "execution-market"`, with the bounty (`0.2` USDG), the deadline (`24` hours) and whether a hire would be
 taken right now (`hire.available`). It stays off by default in the code (`EM_HIRE=off`) and in `npm run demo`, which
 keep the task board. Execution Market publishes its Robinhood Chain escrow (USDG), and `uvd-x402-sdk` builds escrows
-there from 2.114.0, the version pinned here. With `EM_HIRE=on`, a server answers `503` to a hire before the `402`
+there from 2.114.0 on, which includes the version `package.json` pins. With `EM_HIRE=on`, a server answers `503` to a hire before the `402`
 whenever Execution Market or the merchant wallet cannot carry it, so nobody pays for a task that cannot run. The first
 hire it ran on mainnet, with every transaction, is under
 [A hire through Execution Market](#a-hire-through-execution-market-7-nov-2026); its worker was a team test wallet driven

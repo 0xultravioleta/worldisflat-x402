@@ -50,7 +50,7 @@ interface X402State {
 /**
  * The one payment header the price is picked from: PAYMENT-SIGNATURE, else X-PAYMENT. Two different payment headers
  * in one request are refused outright, so a decoy in one header can never pick the price while the other one pays.
- * The SDK middleware (uvd-x402-sdk 2.114.0, readPaymentHeaders) pays only from one value: it reads both headers,
+ * The SDK middleware (uvd-x402-sdk 2.114.0 to 2.117.0, readPaymentHeaders) pays only from one value: it reads both headers,
  * trimmed, and answers 400 itself when they differ, when one is present but empty, or when the value does not parse.
  */
 export function paymentHeaderOf(get: (name: string) => string | undefined): { value: string | null; conflict: boolean } {

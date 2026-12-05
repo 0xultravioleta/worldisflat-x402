@@ -203,7 +203,7 @@ test("a usdc that is USDG, where EM lists its tokens without USDG, is refused be
 });
 
 test("Robinhood as EM serves it, through the SDK's own builder: ready, and the merchant locks 0.20 USDG under Global Dollar / 1", async () => {
-  // the dry run before the 402 passes on EM's real entry with the real builder (uvd-x402-sdk 2.114.0 has the 4663 rows)
+  // the dry run before the 402 passes on EM's real entry with the real builder (uvd-x402-sdk has the 4663 rows from 2.114.0 on)
   assert.equal(await escrowReadiness(cfg, RECORDED), null);
   for (const pc of [RECORDED, withRobinhood({ usdc_domain_name: "USD Coin", usdc_domain_version: "2" })]) {
     const signed = await escrowPaymentAuth({ cfg, wallet: merchant }, pc, worker, deadline);
